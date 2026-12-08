@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 6: Implementation and Technical Documentation
 
@@ -8,7 +8,6 @@
 - Document: Implementation and Technical Documentation
 - Version: 1.0
 - Date: 2026-12-09
-- Author: [Student Name]
 
 ## 1. Introduction
 
@@ -20,14 +19,14 @@ The project is organized as sibling repositories/modules under one workspace:
 
 ```text
 /home/iturn/sciam/
-  sciam-auth/     Identity and access platform (Go + web consoles)
-  sciam/          Core control plane (Go)
-  sciam-agent/    Host agent (Go)
-  sciam-secret/   Secret vault service (Go)
-  sciam-sdk/      Shared SDK (Go)
-  sciam-kit/      Shared service kit (Go)
-  sciam-dev/      Local development/deployment harness
-  docs/           Shared assets/notes
+ sciam-auth/   Identity and access platform (Go + web consoles)
+ sciam/     Core control plane (Go)
+ sciam-agent/  Host agent (Go)
+ sciam-secret/  Secret vault service (Go)
+ sciam-sdk/   Shared SDK (Go)
+ sciam-kit/   Shared service kit (Go)
+ sciam-dev/   Local development/deployment harness
+ docs/      Shared assets/notes
 ```
 
 Each module has its own `go.mod`. Local development uses `replace` directives to sibling modules.

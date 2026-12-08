@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 5: System Design and Architecture Document
 
@@ -8,7 +8,6 @@
 - Document: System Design and Architecture
 - Version: 1.0
 - Date: 2026-12-09
-- Author: [Student Name]
 
 ## 1. Introduction
 
@@ -30,40 +29,40 @@ The design follows these goals:
 Sciam is a service-oriented platform with four runtime services and two shared libraries.
 
 ```text
-+--------------------+        +--------------------+
-|  Admin / Operator  |        |      End User      |
-+---------+----------+        +---------+----------+
-          |                             |
-          v                             v
-+--------------------+        +--------------------+
-|  sciam-auth        |<------>|  sciam-auth        |
-|  Console (UI)      |        |  Identity (UI)     |
-+---------+----------+        +---------+----------+
-          |                             |
-          +-------------+---------------+
-                        v
-              +----------------------+
-              |     sciam-auth       |
-              |  (Identity/AuthZ)    |
-              |  REST/OIDC/gRPC      |
-              +----+-----------+-----+
-                   |           |
-         JWKS/Token verify     Setup/Control RPC
-                   |           |
-        +----------+--+     +--+-------------------+
-        |             |     |                      |
-        v             v     v                      v
-+---------------+  +---------------+      +------------------+
-| sciam-secret  |  |  sciam-core   |<---->|  sciam-agent     |
-|  Vault API    |  | Control Plane | gRPC |  Host Executor   |
-|  gRPC/HTTP    |  | REST + gRPC   | pull |  Docker Driver   |
-+-------+-------+  +-------+-------+      +--------+---------+
-        |                  |                       |
-        v                  v                       v
-+---------------+  +---------------+      +------------------+
-| PostgreSQL    |  | PostgreSQL    |      | Docker Engine    |
-+---------------+  +---------------+      | + local state    |
-                                          +------------------+
++--------------------+    +--------------------+
+| Admin / Operator |    |   End User   |
++---------+----------+    +---------+----------+
+     |               |
+     v               v
++--------------------+    +--------------------+
+| sciam-auth    |<------>| sciam-auth    |
+| Console (UI)   |    | Identity (UI)   |
++---------+----------+    +---------+----------+
+     |               |
+     +-------------+---------------+
+            v
+       +----------------------+
+       |   sciam-auth    |
+       | (Identity/AuthZ)  |
+       | REST/OIDC/gRPC   |
+       +----+-----------+-----+
+          |      |
+     JWKS/Token verify   Setup/Control RPC
+          |      |
+    +----------+--+   +--+-------------------+
+    |       |   |           |
+    v       v   v           v
++---------------+ +---------------+   +------------------+
+| sciam-secret | | sciam-core  |<---->| sciam-agent   |
+| Vault API  | | Control Plane | gRPC | Host Executor  |
+| gRPC/HTTP  | | REST + gRPC  | pull | Docker Driver  |
++-------+-------+ +-------+-------+   +--------+---------+
+    |         |            |
+    v         v            v
++---------------+ +---------------+   +------------------+
+| PostgreSQL  | | PostgreSQL  |   | Docker Engine  |
++---------------+ +---------------+   | + local state  |
+                     +------------------+
 
 Shared libraries:
 - sciam-sdk: token verification, credentials, authz guard, MRN, secret client
@@ -267,28 +266,28 @@ Auth exposes OIDC discovery and OAuth2 endpoints, management APIs, and setup/ser
 
 ```text
 Admin/Dev starts stack
-  -> auth starts (DB/Redis/migrations/keys)
-  -> core starts (DB/migrations/guards)
-  -> secret starts (root key/DB/migrations/guard)
-  -> core orchestrates auth setup (if enabled)
-  -> core orchestrates secret setup (after auth ready)
-  -> core runs steward convergence
-  -> core/agent become ready for workload flow
+ -> auth starts (DB/Redis/migrations/keys)
+ -> core starts (DB/migrations/guards)
+ -> secret starts (root key/DB/migrations/guard)
+ -> core orchestrates auth setup (if enabled)
+ -> core orchestrates secret setup (after auth ready)
+ -> core runs steward convergence
+ -> core/agent become ready for workload flow
 ```
 
 ### 7.2 Agent Enrollment and Control Loop
 
 ```text
 Admin creates agent in core
-  -> core returns agent_uuid + one-time join token
+ -> core returns agent_uuid + one-time join token
 Agent starts with join token
-  -> generates key + CSR locally
-  -> Enroll(join_token, csr) to core
-  -> receives cert + CA, stores locally
-  -> Register/Heartbeat loop
-  -> PullWork
-  -> Ensure workload via Docker driver
-  -> ReportStatus
+ -> generates key + CSR locally
+ -> Enroll(join_token, csr) to core
+ -> receives cert + CA, stores locally
+ -> Register/Heartbeat loop
+ -> PullWork
+ -> Ensure workload via Docker driver
+ -> ReportStatus
 Core updates observed state
 ```
 
@@ -296,35 +295,35 @@ Core updates observed state
 
 ```text
 Operator creates/updates resource spec
-  -> core stores spec, generation++, state pending
-  -> agent pulls work item
-  -> agent parses workload spec envelope
-  -> docker driver Ensure()
-     - no container: create/start
-     - same spec hash: keep/start if needed
-     - different hash: stop/remove/recreate
-  -> agent reports state/health/observed_generation
-  -> core stores status
+ -> core stores spec, generation++, state pending
+ -> agent pulls work item
+ -> agent parses workload spec envelope
+ -> docker driver Ensure()
+   - no container: create/start
+   - same spec hash: keep/start if needed
+   - different hash: stop/remove/recreate
+ -> agent reports state/health/observed_generation
+ -> core stores status
 ```
 
 ### 7.4 Secret Write/Read Flow
 
 ```text
 Client -> Secret API (authorized)
-  -> validate request + permission/MRN
-  -> generate DEK
-  -> encrypt value with AES-256-GCM (AAD bound)
-  -> wrap DEK with root KEK
-  -> store version row (append-only)
-  -> audit/webhook
+ -> validate request + permission/MRN
+ -> generate DEK
+ -> encrypt value with AES-256-GCM (AAD bound)
+ -> wrap DEK with root KEK
+ -> store version row (append-only)
+ -> audit/webhook
 
 Read:
 Client -> Secret API (authorized)
-  -> fetch current version
-  -> unwrap DEK
-  -> decrypt ciphertext
-  -> return redacted-handled plaintext response
-  -> audit
+ -> fetch current version
+ -> unwrap DEK
+ -> decrypt ciphertext
+ -> return redacted-handled plaintext response
+ -> audit
 ```
 
 ## 8. Security Design

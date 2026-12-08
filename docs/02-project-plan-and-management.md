@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 2: Project Plan and Management
 
@@ -8,7 +8,6 @@
 - Document: Project Plan and Management
 - Version: 1.0
 - Date: 2026-12-09
-- Author: [Student Name]
 
 ## 1. Purpose of This Document
 
@@ -156,17 +155,17 @@ This approach was selected because:
 
 | Task | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | W11 | W12 | W13 | W14 |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Proposal and approval | X | X |  |  |  |  |  |  |  |  |  |  |  |  |
-| Literature review |  | X | X |  |  |  |  |  |  |  |  |  |  |  |
-| Requirements (SRS) |  |  | X | X |  |  |  |  |  |  |  |  |  |  |
-| Design and architecture |  |  |  | X | X |  |  |  |  |  |  |  |  |  |
-| Auth implementation |  |  |  |  | X | X | X |  |  |  |  |  |  |  |
-| Secret implementation |  |  |  |  |  | X | X | X |  |  |  |  |  |  |
-| Core implementation |  |  |  |  |  |  | X | X | X |  |  |  |  |  |
-| Agent/sdk/kit implementation |  |  |  |  |  |  |  | X | X | X |  |  |  |  |
-| Integration and dev stack |  |  |  |  |  |  |  |  | X | X | X |  |  |  |
-| Testing and evaluation |  |  |  |  |  |  |  |  |  |  | X | X |  |  |
-| Final docs and presentation |  |  |  |  |  |  |  |  |  |  |  | X | X | X |
+| Proposal and approval | X | X | | | | | | | | | | | | |
+| Literature review | | X | X | | | | | | | | | | | |
+| Requirements (SRS) | | | X | X | | | | | | | | | | |
+| Design and architecture | | | | X | X | | | | | | | | | |
+| Auth implementation | | | | | X | X | X | | | | | | | |
+| Secret implementation | | | | | | X | X | X | | | | | | |
+| Core implementation | | | | | | | X | X | X | | | | | |
+| Agent/sdk/kit implementation | | | | | | | | X | X | X | | | | |
+| Integration and dev stack | | | | | | | | | X | X | X | | | |
+| Testing and evaluation | | | | | | | | | | | X | X | | |
+| Final docs and presentation | | | | | | | | | | | | X | X | X |
 
 ### 5.2 Milestones
 

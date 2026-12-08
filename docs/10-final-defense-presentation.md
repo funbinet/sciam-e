@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 10: Final Defense Presentation
 
@@ -8,7 +8,6 @@
 - Document: Final Defense Presentation (Slide Script)
 - Version: 1.0
 - Date: 2026-12-09
-- Author: [Student Name]
 
 ## How to Use This Document
 
@@ -20,14 +19,9 @@ This is a presentation script in slide format. Each `## Slide` section can be co
 
 **Sciam: A Self-Hosted Platform for Identity, Secret Management, and Host Workload Control**
 
-- Student: [Student Name]
-- Registration No: [Registration Number]
-- Supervisor: [Supervisor Name]
-- Department/Institution: [Department Name], [Institution Name]
-- Date: [Defense Date]
 
 **Speaker Notes:**
-Good morning/afternoon. My name is [Student Name]. I am presenting my final year project titled Sciam, a self-hosted platform for identity, secret management, and host workload control.
+Good morning/afternoon. This presentation covers my final year project titled Sciam, a self-hosted platform for identity, secret management, and host workload control.
 
 ---
 
@@ -134,19 +128,19 @@ The design separates responsibilities but keeps one shared security model.
 
 ```text
 Users/Admins -> sciam-auth (login/console/tokens)
-                    |
-              JWKS / Tokens
-                    |
-      +-------------+-------------+
-      |                           |
+          |
+       JWKS / Tokens
+          |
+   +-------------+-------------+
+   |              |
 sciam-secret <--- core uses ---> sciam-core
-   (vault)        secrets        (control plane)
-                                  |
-                            gRPC pull model
-                                  |
-                             sciam-agent
-                                  |
-                             Docker Engine
+  (vault)    secrets    (control plane)
+                 |
+              gRPC pull model
+                 |
+               sciam-agent
+                 |
+               Docker Engine
 ```
 
 **Speaker Notes:**

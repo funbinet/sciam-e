@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 4: Software Requirements Specification (SRS)
 
@@ -8,7 +8,6 @@
 - Document: Software Requirements Specification
 - Version: 1.0
 - Date: 2026-12-09
-- Author: [Student Name]
 
 ## 1. Introduction
 

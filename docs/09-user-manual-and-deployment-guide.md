@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 9: User Manual and Deployment Guide
 
@@ -8,7 +8,6 @@
 - Document: User Manual and Deployment Guide
 - Version: 1.0
 - Date: 2026-12-09
-- Author: [Student Name]
 
 ## 1. Introduction
 
@@ -51,13 +50,13 @@ For local demo with hostnames, add entries to `/etc/hosts` as instructed by the 
 
 ```text
 /home/iturn/sciam/
-  sciam-auth/
-  sciam/
-  sciam-agent/
-  sciam-secret/
-  sciam-sdk/
-  sciam-kit/
-  sciam-dev/
+ sciam-auth/
+ sciam/
+ sciam-agent/
+ sciam-secret/
+ sciam-sdk/
+ sciam-kit/
+ sciam-dev/
 ```
 
 ## 5. Quick Demo (Core Control Loop)
@@ -87,7 +86,7 @@ Expected:
 
 ```bash
 B=http://localhost:9080/api/v1
-TEN=$(curl -s -XPOST $B/tenants  -d '{"name":"system","is_system":true}' | jq -r .data.tenant_uuid)
+TEN=$(curl -s -XPOST $B/tenants -d '{"name":"system","is_system":true}' | jq -r .data.tenant_uuid)
 PRJ=$(curl -s -XPOST $B/projects -d "{\"tenant_uuid\":\"$TEN\",\"name\":\"default\"}" | jq -r .data.project_uuid)
 RES=$(curl -s -XPOST $B/resources -d "{\"project_uuid\":\"$PRJ\",\"kind\":\"container\",\"name\":\"web\",\"spec\":{\"image\":\"nginx:alpine\",\"name\":\"sciam-web\"}}" | jq -r .data.resource_uuid)
 ```
@@ -261,13 +260,13 @@ Example container resource spec:
 
 ```json
 {
-  "project_uuid": "<project-uuid>",
-  "kind": "container",
-  "name": "web",
-  "spec": {
-    "image": "nginx:alpine",
-    "name": "sciam-web"
-  }
+ "project_uuid": "<project-uuid>",
+ "kind": "container",
+ "name": "web",
+ "spec": {
+  "image": "nginx:alpine",
+  "name": "sciam-web"
+ }
 }
 ```
 

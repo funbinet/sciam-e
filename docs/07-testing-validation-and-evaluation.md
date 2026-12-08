@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 7: Testing, Validation and Evaluation Report
 
@@ -8,7 +8,6 @@
 - Document: Testing, Validation and Evaluation Report
 - Version: 1.0
 - Date: 2026-12-09
-- Author: [Student Name]
 
 ## 1. Introduction
 
@@ -51,11 +50,11 @@ cd /home/iturn/sciam/sciam-sdk && go test ./...
 Observed result:
 
 ```text
-?   	github.com/funbinet/sciam-sdk	[no test files]
-?   	github.com/funbinet/sciam-sdk/auth	[no test files]
-ok  	github.com/funbinet/sciam-sdk/authz	0.009s
-ok  	github.com/funbinet/sciam-sdk/mrn	0.004s
-?   	github.com/funbinet/sciam-sdk/secret	[no test files]
+?  	github.com/funbinet/sciam-sdk	[no test files]
+?  	github.com/funbinet/sciam-sdk/auth	[no test files]
+ok 	github.com/funbinet/sciam-sdk/authz	0.009s
+ok 	github.com/funbinet/sciam-sdk/mrn	0.004s
+?  	github.com/funbinet/sciam-sdk/secret	[no test files]
 ```
 
 Interpretation:
@@ -73,13 +72,13 @@ cd /home/iturn/sciam/sciam-kit && go test ./...
 Observed result:
 
 ```text
-ok  	github.com/funbinet/sciam-kit/authz	0.033s
-?   	github.com/funbinet/sciam-kit/config	[no test files]
-?   	github.com/funbinet/sciam-kit/log	[no test files]
-ok  	github.com/funbinet/sciam-kit/runtime	0.013s
-ok  	github.com/funbinet/sciam-kit/secret	0.025s
-?   	github.com/funbinet/sciam-kit/server	[no test files]
-?   	github.com/funbinet/sciam-kit/setup	[no test files]
+ok 	github.com/funbinet/sciam-kit/authz	0.033s
+?  	github.com/funbinet/sciam-kit/config	[no test files]
+?  	github.com/funbinet/sciam-kit/log	[no test files]
+ok 	github.com/funbinet/sciam-kit/runtime	0.013s
+ok 	github.com/funbinet/sciam-kit/secret	0.025s
+?  	github.com/funbinet/sciam-kit/server	[no test files]
+?  	github.com/funbinet/sciam-kit/setup	[no test files]
 ```
 
 Interpretation:
@@ -97,11 +96,11 @@ cd /home/iturn/sciam/sciam-agent && go test ./internal/statecache ./internal/cor
 Observed result:
 
 ```text
-ok  	github.com/funbinet/sciam-agent/internal/statecache	0.014s
-ok  	github.com/funbinet/sciam-agent/internal/coreclient	0.026s
-ok  	github.com/funbinet/sciam-agent/internal/grpcserver	0.014s
-ok  	github.com/funbinet/sciam-agent/internal/worker	3.038s
-ok  	github.com/funbinet/sciam-agent/internal/runtime/docker	0.007s
+ok 	github.com/funbinet/sciam-agent/internal/statecache	0.014s
+ok 	github.com/funbinet/sciam-agent/internal/coreclient	0.026s
+ok 	github.com/funbinet/sciam-agent/internal/grpcserver	0.014s
+ok 	github.com/funbinet/sciam-agent/internal/worker	3.038s
+ok 	github.com/funbinet/sciam-agent/internal/runtime/docker	0.007s
 ```
 
 Interpretation:
@@ -148,7 +147,7 @@ curl localhost:9080/readyz
 
 ```bash
 B=http://localhost:9080/api/v1
-TEN=$(curl -s -XPOST $B/tenants  -d '{"name":"system","is_system":true}' | jq -r .data.tenant_uuid)
+TEN=$(curl -s -XPOST $B/tenants -d '{"name":"system","is_system":true}' | jq -r .data.tenant_uuid)
 PRJ=$(curl -s -XPOST $B/projects -d "{\"tenant_uuid\":\"$TEN\",\"name\":\"default\"}" | jq -r .data.project_uuid)
 RES=$(curl -s -XPOST $B/resources -d "{\"project_uuid\":\"$PRJ\",\"kind\":\"container\",\"name\":\"web\",\"spec\":{\"image\":\"nginx:alpine\",\"name\":\"sciam-web\"}}" | jq -r .data.resource_uuid)
 ```

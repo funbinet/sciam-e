@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 1: Project Proposal
 
@@ -13,11 +13,6 @@ Sciam: A Self-Hosted Platform for Identity, Secret Management, and Host Workload
 - Document Type: Project Proposal
 - Version: 1.0
 - Date: 2026-12-09
-- Prepared By: [Student Name]
-- Registration Number: [Registration Number]
-- Supervisor: [Supervisor Name]
-- Department: [Department Name]
-- Institution: [Institution Name]
 
 ## 1. Introduction
 

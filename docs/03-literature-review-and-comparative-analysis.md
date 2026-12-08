@@ -1,4 +1,4 @@
-![Sciam Logo](assets/logo.png)
+![Sciam Banner](../assets/banner.png)
 
 # Deliverable 3: Literature Review and Comparative Analysis
 
@@ -8,7 +8,6 @@
 - Document: Literature Review and Comparative Analysis
 - Version: 1.0
 - Date: 2026-12-09
-- Author: [Student Name]
 
 ## 1. Introduction
 
